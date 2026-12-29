@@ -23,7 +23,9 @@ import { detectVagueTerms } from '@/lib/vague-terms'
 export const maxDuration = 60
 
 const MAX_MESSAGE_LENGTH = 8000
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.8-flash'
+// gemini-3.8-flash and gemini-flash-latest took over 40s to respond in testing, which exceeds maxDuration.
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite'
+const GEMINI_TIMEOUT_MS = 50_000
 
 const PRIORITIES = ['high', 'medium', 'low'] as const
 
@@ -121,6 +123,7 @@ async function callGemini(apiKey: string, projectType: ProjectType, message: str
     `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
     {
       method: 'POST',
+      signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: buildSystemPrompt(projectType) }] },
