@@ -119,7 +119,7 @@ interface RawModelOutput {
 
 async function callGemini(apiKey: string, projectType: ProjectType, message: string) {
   const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
+    `https://googleapis.com{GEMINI_MODEL}:generateContent`,
     {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
@@ -135,13 +135,10 @@ async function callGemini(apiKey: string, projectType: ProjectType, message: str
             ],
           },
         ],
-           generationConfig: {
-     temperature: 0.1,
-    
-     responseMimeType: 'application/json',
-     responseSchema: RESPONSE_SCHEMA,
-   },
-
+        generationConfig: {
+          temperature: 0.1,
+          responseMimeType: 'application/json',
+          responseSchema: RESPONSE_SCHEMA,
         },
       }),
     },
@@ -153,7 +150,7 @@ async function callGemini(apiKey: string, projectType: ProjectType, message: str
     throw new Error(
       response.status === 429
         ? 'The AI service is rate limited. Please try again in a moment.'
-        : 'The AI service could not process this request.',
+        : `Gemini ${response.status}: ${detail.slice(0, 150)}`,
     )
   }
 
@@ -283,40 +280,37 @@ export async function POST(request: Request) {
 
   const { message, projectType } = (body ?? {}) as {
     message?: unknown
-    projectType?: unknown
-  }
-
-  if (typeof message !== 'string' || message.trim().length < 10) {
-    return NextResponse.json(
-      { error: 'Please paste a client message of at least 10 characters.' },
-      { status: 400 },
-    )
-  }
-  if (message.length > MAX_MESSAGE_LENGTH) {
-    return NextResponse.json(
-      { error: `Messages are limited to ${MAX_MESSAGE_LENGTH} characters.` },
-      { status: 400 },
-    )
-  }
-  if (!PROJECT_TYPES.includes(projectType as ProjectType)) {
-    return NextResponse.json({ error: 'Unknown project type.' }, { status: 400 })
-  }
-
-  const apiKey = process.env.GEMINI_API_KEY
-  if (!apiKey) {
-    return NextResponse.json(
-      { error: 'GEMINI_API_KEY is not configured. Add it in the Vars settings.' },
-      { status: 500 },
-    )
-  }
-
-  try {
-    const raw = await callGemini(apiKey, projectType as ProjectType, message)
-    return NextResponse.json(buildResult(projectType as ProjectType, message, raw))
-  } catch (error) {
-    return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Analysis failed.' },
-      { status: 502 },
-    )
-  }
+projectType?: unknown
+}
+if (typeof message !== 'string' || message.trim().length < 10) {
+return NextResponse.json(
+{ error: 'Please paste a client message of at least 10 characters.' },
+{ status: 400 },
+)
+}
+if (message.length > MAX_MESSAGE_LENGTH) {
+return NextResponse.json(
+{ error: Messages are limited to ${MAX_MESSAGE_LENGTH} characters. },
+{ status: 400 },
+)
+}
+if (!PROJECT_TYPES.includes(projectType as ProjectType)) {
+return NextResponse.json({ error: 'Unknown project type.' }, { status: 400 })
+}
+const apiKey = process.env.GEMINI_API_KEY
+if (!apiKey) {
+return NextResponse.json(
+{ error: 'GEMINI_API_KEY is not configured. Add it in the Vars settings.' },
+{ status: 500 },
+)
+}
+try {
+const raw = await callGemini(apiKey, projectType as ProjectType, message)
+return NextResponse.json(buildResult(projectType as ProjectType, message, raw))
+} catch (error) {
+return NextResponse.json(
+{ error: error instanceof Error ? error.message : 'Analysis failed.' },
+{ status: 502 },
+)
+}
 }
