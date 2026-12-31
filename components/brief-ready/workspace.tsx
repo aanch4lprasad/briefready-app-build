@@ -28,7 +28,7 @@ export function Workspace({ result, onBack }: WorkspaceProps) {
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-10 border-b border-border bg-background/90 backdrop-blur">
-        <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-4 px-5">
+        <div className="mx-auto flex min-h-14 w-full max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-2">
           <div className="flex items-center gap-3">
             <Button type="button" variant="ghost" size="sm" onClick={onBack}>
               <ArrowLeft aria-hidden="true" />
