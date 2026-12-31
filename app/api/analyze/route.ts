@@ -23,7 +23,9 @@ import { detectVagueTerms } from '@/lib/vague-terms'
 export const maxDuration = 60
 
 const MAX_MESSAGE_LENGTH = 8000
-const GEMINI_MODEL = 'gemini-2.5-flash'
+
+const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite']
+
 
 const PRIORITIES = ['high', 'medium', 'low'] as const
 
