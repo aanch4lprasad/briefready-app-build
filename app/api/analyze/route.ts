@@ -23,7 +23,7 @@ import { detectVagueTerms } from '@/lib/vague-terms'
 export const maxDuration = 60
 
 const MAX_MESSAGE_LENGTH = 8000
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash'
+const GEMINI_MODEL = 'gemini-2.5-flash'
 
 const PRIORITIES = ['high', 'medium', 'low'] as const
 
@@ -137,8 +137,7 @@ async function callGemini(apiKey: string, projectType: ProjectType, message: str
         ],
            generationConfig: {
      temperature: 0.1,
-     maxOutputTokens: 1200,
-     thinkingConfig: { thinkingBudget: 0 },
+    
      responseMimeType: 'application/json',
      responseSchema: RESPONSE_SCHEMA,
    },
