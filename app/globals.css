@@ -71,12 +71,12 @@
   --border: oklch(0.89 0.006 250);
   --input: oklch(0.86 0.008 250);
   --ring: oklch(0.42 0.15 262);
-  --highlight: oklch(0.89 0.15 92);
+  --highlight: #ffd45c;
   --highlight-foreground: oklch(0.3 0.06 75);
   --confirmed: oklch(0.42 0.15 262);
   --confirmed-soft: oklch(0.93 0.035 262);
   --chart-1: oklch(0.42 0.15 262);
-  --chart-2: oklch(0.89 0.15 92);
+  --chart-2: #8d0834;
   --chart-3: oklch(0.48 0.015 260);
   --chart-4: oklch(0.22 0.02 260);
   --chart-5: oklch(0.89 0.006 250);

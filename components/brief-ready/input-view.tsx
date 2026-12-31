@@ -2,10 +2,12 @@
 
 import { ArrowRight, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { PROJECT_TYPES, PROJECT_TYPE_LABELS, type ProjectType } from '@/lib/checklists'
+import { PROJECT_TYPE_LABELS, type ProjectType } from '@/lib/checklists'
 import { cn } from '@/lib/utils'
 
 const MAX_LENGTH = 8000
+
+const PROJECT_TYPE_OPTIONS = ['website', 'mobile-app'] as const satisfies readonly ProjectType[]
 
 const SAMPLES: { label: string; type: ProjectType; text: string }[] = [
   {
@@ -17,11 +19,6 @@ const SAMPLES: { label: string; type: ProjectType; text: string }[] = [
     label: 'Restaurant ordering app',
     type: 'mobile-app',
     text: 'Build a simple app for my restaurant where customers can order food. Make it user-friendly.',
-  },
-  {
-    label: 'Cafe launch posters',
-    type: 'design-job',
-    text: 'hey, we are opening a new cafe next month in Pune. need some posters and instagram posts, something modern and eye-catching. our colours are green and white. budget is low tbh. jaldi chahiye',
   },
 ]
 
@@ -49,17 +46,12 @@ export function InputView({
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-10 px-5 py-10 md:py-16">
       <header className="flex items-center justify-between">
-        <span className="font-mono text-sm font-medium tracking-tight">
-          Brief<span className="text-primary">Ready</span>
-        </span>
-        <span className="font-mono text-xs text-muted-foreground">no login · nothing saved</span>
+        <span className="font-mono text-sm font-medium tracking-tight">SparkXion presents</span>
       </header>
 
       <section className="flex flex-col gap-4">
         <h1 className="text-pretty text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
-          {'Clients say '}
-          <mark className="highlighter text-foreground">{'"simple"'}</mark>
-          {'. You need specifics.'}
+          BriefReady
         </h1>
         <p className="max-w-xl text-pretty leading-relaxed text-muted-foreground">
           Paste the raw message exactly as it arrived. BriefReady pulls out only what the client
@@ -113,8 +105,8 @@ export function InputView({
 
         <fieldset className="flex flex-col gap-2">
           <legend className="mb-2 text-sm font-medium">Project type</legend>
-          <div className="grid grid-cols-3 gap-1 rounded-lg border border-border bg-muted p-1">
-            {PROJECT_TYPES.map((type) => (
+          <div className="grid grid-cols-2 gap-1 rounded-lg border border-border bg-muted p-1">
+            {PROJECT_TYPE_OPTIONS.map((type) => (
               <label
                 key={type}
                 className={cn(
