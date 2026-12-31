@@ -119,7 +119,8 @@ interface RawModelOutput {
 
 async function callGemini(apiKey: string, projectType: ProjectType, message: string) {
   const response = await fetch(
-    `https://googleapis.com{GEMINI_MODEL}:generateContent`,
+   'https://' + 'https://googleapis.com' + GEMINI_MODEL + ':generateContent',
+
     {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
