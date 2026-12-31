@@ -23,7 +23,7 @@ import { detectVagueTerms } from '@/lib/vague-terms'
 export const maxDuration = 60
 
 const MAX_MESSAGE_LENGTH = 8000
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.8-flash'
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash'
 
 const PRIORITIES = ['high', 'medium', 'low'] as const
 
@@ -93,6 +93,7 @@ ABSOLUTE RULES:
 2. Every "confirmed" item and every "unclear" item MUST include "quote": an EXACT, VERBATIM, contiguous substring copied character-for-character from the client message. Keep the original language (including Hindi or Hinglish). Do not paraphrase, translate, fix spelling, or join fragments.
 3. If you cannot find a verbatim quote for something, do not include it as confirmed.
 4. "requirement" is a short neutral English restatement of ONLY what the quote says. Do not add detail.
+5. Keep every "requirement", "risk", and "question" concise (under 15 words).
 
 CATEGORIES:
 - confirmed: facts the client clearly and explicitly stated (deliverables, features, constraints, dates, responsibilities, business context). Category must be one of: ${CONFIRMED_CATEGORIES.join(', ')}.
@@ -134,10 +135,14 @@ async function callGemini(apiKey: string, projectType: ProjectType, message: str
             ],
           },
         ],
-        generationConfig: {
-          temperature: 0.1,
-          responseMimeType: 'application/json',
-          responseSchema: RESPONSE_SCHEMA,
+           generationConfig: {
+     temperature: 0.1,
+     maxOutputTokens: 1200,
+     thinkingConfig: { thinkingBudget: 0 },
+     responseMimeType: 'application/json',
+     responseSchema: RESPONSE_SCHEMA,
+   },
+
         },
       }),
     },
